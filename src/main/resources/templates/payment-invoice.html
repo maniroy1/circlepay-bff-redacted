@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Receipt - CirclePay</title>
+  <style>
+
+    * {
+      visibility: visible !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background: #fff;
+      color: #333;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 40px;
+      min-height: 100vh; /* Ensures content fills the page */
+      page-break-after: avoid; /* Avoids unnecessary blank pages */
+    }
+    .logo {
+      max-height: 40px;
+      margin-bottom: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #555;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    td {
+      padding: 8px 0;
+      vertical-align: top;
+    }
+    .label {
+      font-weight: 500;
+      color: #555;
+      width: 180px;
+    }
+    .value {
+      color: #111;
+    }
+    .note {
+      font-size: 13px;
+      color: #777;
+      margin-top: 30px;
+      line-height: 1.6;
+    }
+    .footer {
+      font-size: 14px;
+      margin-top: 50px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <table width="100%">
+    <tr>
+      <td width="50%">
+        <img class="logo" src="https://res.cloudinary.com/your-cloud-name/image/upload/v1743425787/zhtaipvo8oh29owy7tdt.png" alt="CirclePay Logo" />
+      </td>
+      <td width="50%" align="right">
+        <h1 style="font-size: 24px; font-weight: 600;">Payment Receipt</h1>
+      </td>
+    </tr>
+  </table>
+
+  <div class="section">
+    <table>
+      <tr>
+        <td class="label">Receipt No.</td>
+        <td class="value" th:text="${receiptNumber}"></td>
+      </tr>
+<!--      <tr>-->
+<!--        <td class="label">Date of Issue</td>-->
+<!--        <td class="value" th:text="${dateOfIssue}"></td>-->
+<!--      </tr>-->
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>Resident Details</h3>
+    <table>
+      <tr>
+        <td class="label">Resident Name</td>
+        <td class="value" th:text="${residentName}"></td>
+      </tr>
+      <tr>
+        <td class="label">Flat No.</td>
+        <td class="value" th:text="${flatNumber}"></td>
+      </tr>
+      <tr>
+        <td class="label">Phone No.</td>
+        <td class="value" th:text="${phoneNumber}"></td>
+      </tr>
+      <tr>
+        <td class="label">Society Name</td>
+        <td class="value" th:text="${societyName}"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>Payment Details</h3>
+    <table>
+      <tr>
+        <td class="label">Amount Paid</td>
+        <td class="value" th:utext="'&#8377;' + ${amountPaid}"></td>
+      </tr>
+      <tr>
+        <td class="label">Payment Mode</td>
+        <td class="value" th:text="${paymentMode}"></td>
+      </tr>
+      <tr>
+        <td class="label">Payment Date</td>
+        <td class="value" th:text="${paymentDate}"></td>
+      </tr>
+      <tr>
+        <td class="label">Status</td>
+        <td class="value" th:text="${status}"></td>
+      </tr>
+      <tr>
+        <td class="label">Transfer Timeline</td>
+        <td class="value" th:text="${transferTimeline}"></td>
+      </tr>
+      <tr>
+        <td class="label">Payment Reference ID</td>
+        <td class="value" th:text="${paymentReferenceId}"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>Transferring To</h3>
+    <table>
+      <tr>
+        <td class="label">Bank Account No.</td>
+        <td class="value" th:text="${bankAccountNumber}"></td>
+      </tr>
+      <tr>
+        <td class="label">IFSC Code</td>
+        <td class="value" th:text="${ifscCode}"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note">
+    Note: CirclePay (Peereve Technologies Pvt. Ltd.) has collected the above amount and will transfer it to the recipient's account within 3-4 working days (excluding bank holidays).<br />
+    This is not a tax invoice.
+  </div>
+
+  <div class="footer">
+    Issued by: <strong>Peereve Technologies Pvt. Ltd.</strong><br />
+    This is a system-generated receipt and does not require a signature.
+  </div>
+</div>
+</body>
+</html>

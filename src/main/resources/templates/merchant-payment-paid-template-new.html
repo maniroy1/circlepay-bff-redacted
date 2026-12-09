@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
+    
+    <!-- Main Container -->
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f5f5f5;">
+        <tr>
+            <td style="padding: 40px 20px;">
+                
+                <!-- Email Content Card -->
+                <table role="presentation" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    
+                    <!-- Header with Logo -->
+                    <tr>
+                        <td style="padding: 40px 40px 30px 40px; text-align: center; border-bottom: 1px solid #e0e0e0;">
+                            <img src="https://res.cloudinary.com/your-cloud-name/image/upload/v1743425787/zhtaipvo8oh29owy7tdt.png" alt="CirclePay" style="height: 35px; margin-bottom: 10px;">
+                            <div style="margin-top: 20px;">
+                                <span style="display: inline-block; background-color: #10b981; color: white; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;">✓ PAYMENT SUCCESSFUL</span>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Greeting -->
+                    <tr>
+                        <td style="padding: 30px 40px 20px 40px;">
+                            <h2 style="margin: 0; font-size: 20px; font-weight: 600; color: #1f2937;">Dear <span th:text="${borrowerBusinessName}">Lokesh M</span>,</h2>
+                            <p style="margin: 12px 0 0 0; font-size: 15px; color: #6b7280; line-height: 1.5;">
+                                Your payment has been successfully processed and sent to your distributor.
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Transaction Details Box -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb;">
+                                
+                                <!-- Amount - Highlighted -->
+                                <tr>
+                                    <td colspan="2" style="padding: 24px 24px 20px 24px; text-align: center; border-bottom: 1px solid #e5e7eb;">
+                                        <div style="font-size: 13px; color: #6b7280; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Amount Paid</div>
+                                        <div style="font-size: 36px; font-weight: 700; color: #1f2937;">₹<span th:text="${amount}">15,000.00</span></div>
+                                    </td>
+                                </tr>
+
+                                <!-- Transaction Details -->
+                                <tr>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Paid To</td>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #1f2937; font-weight: 600; text-align: right; border-bottom: 1px solid #e5e7eb;"><span th:text="${lenderOwnerBusinessName}">Sharma Distributors</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Transaction Date</td>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #1f2937; text-align: right; border-bottom: 1px solid #e5e7eb;"><span th:text="${paymentDate}">23 Nov 2025, 1:47 PM</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Transaction ID</td>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #1f2937; font-family: 'Courier New', monospace; text-align: right; border-bottom: 1px solid #e5e7eb;"><span th:text="${receiptCode}">CP2025112301478</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #6b7280; border-bottom: 1px solid #e5e7eb;">Payment Method</td>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #1f2937; text-align: right; border-bottom: 1px solid #e5e7eb;"><span th:text="${merchantUpiCode}">UPI (lokesh@paytm)</span></td>
+                                </tr>
+
+                                <!-- Optional Invoice Number (show only if available) -->
+                                <tr>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #6b7280;">Invoice Reference</td>
+                                    <td style="padding: 16px 24px; font-size: 14px; color: #1f2937; text-align: right;"><span th:text="${invoiceReference}">INV/2025/1234</span></td>
+                                </tr>
+                                
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Important Notice Box -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #fffbeb; border-radius: 6px; border: 1px solid #fde68a;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <div style="font-size: 13px; font-weight: 600; color: #92400e; margin-bottom: 8px;">📋 For Your Records</div>
+                                        <p style="margin: 0; font-size: 13px; color: #78350f; line-height: 1.6;">
+                                            This payment was processed by <strong>Peereve Technologies Pvt Ltd</strong> (CirclePay) on behalf of <strong><span th:text="${lenderOwnerBusinessName}">Sharma Distributors</span></strong>.
+                                            In your bank statement, this transaction will appear as <strong>"Peereve Technologies"</strong>.
+                                        </p>
+                                        <p style="margin: 12px 0 0 0; font-size: 13px; color: #78350f; line-height: 1.6;">
+                                            <strong>For accounting purposes:</strong> Please record this as a payment to <span th:text="${lenderOwnerBusinessName}">Sharma Distributors</span>. This email serves as your official payment receipt.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 30px 40px; border-top: 1px solid #e0e0e0; background-color: #f9fafb;">
+                            <p style="margin: 0 0 12px 0; font-size: 13px; color: #6b7280; line-height: 1.6;">
+                                Need help? Contact us at <a href="tel:8882406467" style="color: #059669; text-decoration: none; font-weight: 600;">8882406467</a>
+                            </p>
+                            <p style="margin: 0; font-size: 12px; color: #9ca3af; line-height: 1.5;">
+                                This is an automated receipt generated by CirclePay, a product of Peereve Technologies Pvt Ltd.
+                                Please save this email for your accounting and tax records.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+                  

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNACH Mandate Authorization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .info {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .payload-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        .redirect-form {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .redirect-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .redirect-btn:hover {
+            background-color: #45a049;
+        }
+        input[type="hidden"] {
+            display: none;
+        }
+        .form-data {
+            text-align: left;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>eNACH Mandate Authorization</h1>
+        
+        <div class="info">
+            <strong>Instructions:</strong><br>
+            1. This page will redirect you to NPCI for eNACH mandate authorization<br>
+            2. You'll need to complete the authentication with your bank<br>
+            3. After completion, you'll be redirected back to the application
+        </div>
+
+        <div class="redirect-form">
+            <form id="npciForm" action="https://enach.npci.org.in/onmags/sendRequest" method="POST">
+                <input type="hidden" name="AuthMode" id="authMode" value="">
+                <input type="hidden" name="BankID" id="bankId" value="">
+                <input type="hidden" name="CheckSumVal" id="checkSumVal" value="">
+                <input type="hidden" name="MandateReqDoc" id="mandateReqDoc" value="">
+                
+                <button type="submit" class="redirect-btn">
+                    Proceed to Bank Authorization
+                </button>
+            </form>
+        </div>
+
+        <div class="form-data">
+            <h3>Form Data (for testing):</h3>
+            <div id="formDataDisplay"></div>
+        </div>
+    </div>
+
+    <script>
+        // Function to get URL parameters
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Function to populate form with data from your API response
+        function populateForm(payload) {
+            document.getElementById('authMode').value = payload.authMode || '';
+            document.getElementById('bankId').value = payload.bankId || '';
+            document.getElementById('checkSumVal').value = payload.checkSumVal || '';
+            document.getElementById('mandateReqDoc').value = payload.mandateReqDoc || '';
+            
+            // Display form data for debugging
+            document.getElementById('formDataDisplay').innerHTML = `
+                <strong>AuthMode:</strong> ${payload.authMode || 'Not set'}<br>
+                <strong>BankID:</strong> ${payload.bankId || 'Not set'}<br>
+                <strong>CheckSumVal:</strong> ${payload.checkSumVal ? payload.checkSumVal.substring(0, 50) + '...' : 'Not set'}<br>
+                <strong>MandateReqDoc:</strong> ${payload.mandateReqDoc ? 'XML Document (length: ' + payload.mandateReqDoc.length + ')' : 'Not set'}
+            `;
+        }
+
+        // For testing purposes, you can manually populate the form with your API response data
+        // Replace this with actual data from your API response
+        const testPayload = {
+            authMode: "Aadhaar",
+            bankId: "ICIC",
+            checkSumVal: "Zvcg9AhUAdfd8iWzgOT6CNOxgulGujOKlsZcMcx/GjkXy0iqTWCZ5HVZcAzTS5VIyzldlHqHL9xNg0Mr6p+wgIn67JEyfpmWi63hPuE1hHICgct1hU19SGR6Cq/2frtTQv1/WqR+mbxlMY1Ak797af5iSI9ekkoqRPwBgUZC14fcCa21wb3bI+DELRjGKRZAwTLEKzWTUYc7XtU3UjJ305S+p3bJprrHNopx4FdoVJ3gb+osRsc6tDUvAW7jNAy+8x9GObPI7wlwp+C5NLCMPNVE9guZgxNjHncNWveVwl/ZEQzKKko4leEUpwtCp7ddOLK2mL0AXGjb2AWzjNcJCA==",
+            mandateReqDoc: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"http://npci.org/onmags/schema\">...</Document>"
+        };
+
+        // Populate form on page load
+        window.onload = function() {
+            // In a real scenario, you would get this data from your API response
+            // For now, use the test payload
+            populateForm(testPayload);
+        };
+    </script>
+</body>
+</html>

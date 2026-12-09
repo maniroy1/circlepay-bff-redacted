@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>KYC Update Notification</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f4f4f7;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .header {
+      padding: 30px 40px 10px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .logo {
+      max-height: 40px;
+      margin-bottom: 20px;
+    }
+    .content {
+      padding: 30px 40px;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+    .info-section {
+      background-color: #f8fafc;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 4px solid #667eea;
+    }
+    .info-row {
+      display: flex;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .info-label {
+      font-weight: 600;
+      color: #4a5568;
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+    .info-value {
+      color: #2d3748;
+      flex-grow: 1;
+    }
+    .info-value.empty {
+      color: #a0aec0;
+      font-style: italic;
+    }
+    .footer {
+      padding: 20px 40px;
+      background-color: #f8fafc;
+      text-align: center;
+      color: #718096;
+      font-size: 14px;
+    }
+    .timestamp {
+      color: #718096;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="header">
+      <h2>CirclePay KYC Update Notification</h2>
+    </div>
+    
+    <div class="content">
+      <div class="title">
+        User KYC Information Updated
+      </div>
+      
+      <p>A user has updated their KYC information in the CirclePay system. Please find the details below:</p>
+      
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-label">First Name:</div>
+          <div class="info-value" th:class="${firstName != null and !#strings.isEmpty(firstName)} ? 'info-value' : 'info-value empty'" 
+               th:text="${firstName != null and !#strings.isEmpty(firstName)} ? ${firstName} : 'Not provided'">John</div>
+        </div>
+        
+        <div class="info-row">
+          <div class="info-label">Last Name:</div>
+          <div class="info-value" th:class="${lastName != null and !#strings.isEmpty(lastName)} ? 'info-value' : 'info-value empty'" 
+               th:text="${lastName != null and !#strings.isEmpty(lastName)} ? ${lastName} : 'Not provided'">Doe</div>
+        </div>
+        
+        <div class="info-row">
+          <div class="info-label">Email:</div>
+          <div class="info-value" th:class="${email != null and !#strings.isEmpty(email)} ? 'info-value' : 'info-value empty'" 
+               th:text="${email != null and !#strings.isEmpty(email)} ? ${email} : 'Not provided'">john.doe@example.com</div>
+        </div>
+        
+        <div class="info-row">
+          <div class="info-label">Business Name:</div>
+          <div class="info-value" th:class="${businessName != null and !#strings.isEmpty(businessName)} ? 'info-value' : 'info-value empty'" 
+               th:text="${businessName != null and !#strings.isEmpty(businessName)} ? ${businessName} : 'Not provided'">Acme Corp</div>
+        </div>
+        
+        <div class="info-row">
+          <div class="info-label">User ID:</div>
+          <div class="info-value" th:text="${userId}">12345</div>
+        </div>
+        
+        <div class="info-row">
+          <div class="info-label">Phone Number:</div>
+          <div class="info-value" th:text="${phoneNumber != null and !#strings.isEmpty(phoneNumber)} ? ${phoneNumber} : 'Not provided'">+91 9876543210</div>
+        </div>
+      </div>
+      
+      <p>This is an automated notification to keep you informed about KYC updates in the system.</p>
+      
+      <div class="timestamp" th:text="'Update Time: ' + ${updateTime}">
+        Update Time: 2024-01-15 10:30 AM IST
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>This is an automated email from CirclePay KYC System.<br>
+      Please do not reply to this email.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier QR Code</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .qr-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            background: white;
+        }
+        .qr-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .qr-image {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .qr-image img {
+            max-width: 200px;
+            height: auto;
+        }
+        .supplier-info {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .scan-text {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container">
+    <div class="qr-container">
+        <div class="qr-header">
+            <h4 class="mb-0">Scan QR Code</h4>
+            <small class="text-muted">to view supplier details</small>
+        </div>
+
+        <div class="qr-image">
+            <img th:src="@{'/qr-images/' + ${supplier.qrCodeFileName}}"
+                 alt="Supplier QR Code"/>
+        </div>
+
+        <div class="supplier-info">
+            <h5 th:text="${supplier.name}">Supplier Name</h5>
+            <p class="mb-1" th:text="${supplier.referenceId}">REF12345</p>
+        </div>
+
+        <div class="scan-text">
+            <p class="mb-1">Scan the QR code using any scanner app</p>
+            <small class="text-muted">This QR code is valid for this supplier only</small>
+        </div>
+    </div>
+</div>
+</body>
+</html>

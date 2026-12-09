@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Error Notification</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f4f4f7;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .email-container {
+      max-width: 700px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .header {
+      padding: 30px 40px 10px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+      color: white;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .content {
+      padding: 30px 40px;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #c53030;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+    .error-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #fed7d7;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 20px;
+    }
+    .info-section {
+      background-color: #fff5f5;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 4px solid #f56565;
+    }
+    .info-row {
+      display: flex;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #fed7d7;
+      padding-bottom: 8px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .info-label {
+      font-weight: 600;
+      color: #742a2a;
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+    .info-value {
+      color: #2d3748;
+      flex-grow: 1;
+      word-break: break-word;
+    }
+    .stack-trace-section {
+      background-color: #2d3748;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      color: #f7fafc;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .stack-trace-title {
+      font-weight: 600;
+      color: #feb2b2;
+      margin-bottom: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .stack-trace-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+    .footer {
+      padding: 20px 40px;
+      background-color: #fff5f5;
+      text-align: center;
+      color: #718096;
+      font-size: 14px;
+    }
+    .timestamp {
+      color: #718096;
+      font-size: 14px;
+      margin-top: 20px;
+      text-align: right;
+    }
+    .severity-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #c53030;
+      color: white;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="header">
+      <h2>⚠️ System Error Notification</h2>
+    </div>
+
+    <div class="content">
+      <div class="title">
+        <span class="error-icon">⚠</span>
+        Error Occurred in System
+        <span class="severity-badge">CRITICAL</span>
+      </div>
+
+      <p>An error has occurred in the CirclePay system. Please find the details below and take necessary action:</p>
+
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-label">Operation Name:</div>
+          <div class="info-value" th:text="${operationName}">Sample Operation</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Error Name:</div>
+          <div class="info-value" th:text="${errorName}">NullPointerException</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">File Name:</div>
+          <div class="info-value" th:text="${fileName != null and !#strings.isEmpty(fileName)} ? ${fileName} : 'Unknown File'">
+            UserService.java
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Error Message:</div>
+          <div class="info-value" th:text="${errorMessage != null and !#strings.isEmpty(errorMessage)} ? ${errorMessage} : 'No error message available'">
+            Cannot invoke method on null object
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Server:</div>
+          <div class="info-value" th:text="${serverName != null and !#strings.isEmpty(serverName)} ? ${serverName} : 'Unknown Server'">
+            production-server-1
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-label">Environment:</div>
+          <div class="info-value" th:text="${environment != null and !#strings.isEmpty(environment)} ? ${environment} : 'Unknown'">
+            Production
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-trace-section">
+        <div class="stack-trace-title">📋 Stack Trace:</div>
+        <div class="stack-trace-content" th:text="${stackTrace}">
+java.lang.NullPointerException: Cannot invoke method on null object
+    at com.example.service.UserService.processUser(UserService.java:45)
+    at com.example.controller.UserController.handleRequest(UserController.java:89)
+        </div>
+      </div>
+
+      <p style="color: #c53030; font-weight: 600;">⚠️ This requires immediate attention. Please investigate and resolve the issue as soon as possible.</p>
+
+      <div class="timestamp" th:text="'Error Time: ' + ${errorTime}">
+        Error Time: 2024-01-15 10:30 AM IST
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>This is an automated error notification from CirclePay System.<br>
+      Please do not reply to this email. Contact the development team if you need assistance.</p>
+    </div>
+  </div>
+</body>
+</html>

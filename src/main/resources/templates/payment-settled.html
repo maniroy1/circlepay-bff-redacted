@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Settled Notification</title>
+  <style>
+    /* Your styles remain unchanged */
+  </style>
+</head>
+<body>
+<div class="email-container">
+  <div class="header">
+    <img class="logo" src="https://pay.circlepay.in/circlepay_app.svg" alt="CirclePay Logo">
+  </div>
+  <div class="content">
+    <div class="subtext">To <span th:text="${societyName}">[Society Name]</span>,</div>
+    <p>We’re writing to confirm that the payment made by <strong th:text="${residentName}">[Resident Name]</strong> (resident) has now been successfully transferred to your society’s bank account. Please find the details below:</p>
+
+    <table class="table">
+      <tr>
+        <th>Details</th>
+        <th>Information</th>
+      </tr>
+      <tr>
+        <td>Flat No.</td>
+        <td th:text="${flatNo}">[Flat No.]</td>
+      </tr>
+      <tr>
+        <td>Amount Paid</td>
+        <td>₹<span th:text="${amount}">[Amount]</span></td>
+      </tr>
+      <tr>
+        <td>Payment Date</td>
+        <td th:text="${paymentDate}">[Payment Date]</td>
+      </tr>
+      <tr>
+        <td>Status</td>
+        <td>Payment Settled</td>
+      </tr>
+      <tr>
+        <td>Transfer Date</td>
+        <td th:text="${transferDate}">[Date of Transfer]</td>
+      </tr>
+      <tr>
+        <td>Bank Ref ID</td>
+        <td th:text="${bankRefId}">[Bank Reference ID]</td>
+      </tr>
+      <tr>
+        <td>Transferred To</td>
+        <td th:text="${societyBankAccount}">[Society Bank Account Number]</td>
+      </tr>
+      <tr>
+        <td>Transferred From</td>
+        <td th:text="${bankInfo}">[Bank Info]</td>
+      </tr>
+    </table>
+
+    <p><strong>Attached:</strong> Bank receipt for your records.</p>
+
+    <div class="button-container">
+      <a class="button" th:href="${dashboardLink}">View All Payments</a>
+    </div>
+
+    <p class="footer">
+      For any queries, feel free to call us at <strong>8882406467</strong>.
+      <br><br>
+      Best regards,<br>
+      <strong>CirclePay Team</strong>
+    </p>
+  </div>
+</div>
+</body>
+</html>

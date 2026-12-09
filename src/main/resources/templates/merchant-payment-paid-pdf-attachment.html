@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Payment Receipt</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            color: #1f2937;
+            line-height: 1.4;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .receipt-container {
+            max-width: 180mm;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .logo {
+            height: 50px;
+        }
+        
+        .receipt-title {
+            text-align: right;
+        }
+        
+        .receipt-title h1 {
+            margin: 0;
+            font-size: 20pt;
+            font-weight: 700;
+            color: #059669;
+        }
+        
+        .receipt-number {
+            margin: 5px 0 0 0;
+            font-size: 9pt;
+            color: #6b7280;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            background-color: #10b981;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13pt;
+        }
+        
+        /* Amount Box */
+        .amount-box {
+            background-color: #f0fdf4;
+            border: 1px solid #d1fae5;
+            border-radius: 6px;
+            text-align: center;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .amount-label {
+            font-size: 9pt;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .amount-value {
+            font-size: 32pt;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        /* Transaction Details Table */
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .details-table tr {
+            border-bottom: 1px dotted #d1d5db;
+        }
+        
+        .details-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .details-table td {
+            padding: 12px 0;
+        }
+        
+        .details-label {
+            color: #6b7280;
+            width: 40%;
+        }
+        
+        .details-value {
+            font-weight: 600;
+            text-align: right;
+            width: 60%;
+        }
+        
+        /* Notice Box */
+        .notice-box {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 6px;
+            padding: 18px;
+            margin: 25px 0;
+        }
+        
+        .notice-title {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 11pt;
+        }
+        
+        .notice-content {
+            color: #78350f;
+            font-size: 10pt;
+            line-height: 1.6;
+        }
+        
+        .notice-content p {
+            margin: 8px 0;
+        }
+        
+        /* Breakdown Table */
+        .breakdown-box {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #f9fafb;
+            border-radius: 6px;
+        }
+        
+        .breakdown-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 12pt;
+        }
+        
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .breakdown-table td {
+            padding: 8px 0;
+        }
+        
+        .breakdown-label {
+            color: #6b7280;
+        }
+        
+        .breakdown-value {
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .breakdown-total {
+            border-top: 2px solid #1f2937;
+            padding-top: 12px !important;
+            margin-top: 8px;
+        }
+        
+        .breakdown-total td {
+            font-weight: 700;
+            font-size: 12pt;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-bottom: 15px;
+            font-size: 11pt;
+        }
+        
+        .company-details {
+            font-size: 9pt;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .disclaimer {
+            font-size: 8pt;
+            color: #9ca3af;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        /* Print optimization */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        
+        <!-- Header -->
+        <div class="header">
+            <img src="https://res.cloudinary.com/your-cloud-name/image/upload/v1743425787/zhtaipvo8oh29owy7tdt.png" alt="CirclePay" style="height: 35px;"/>
+            <div class="receipt-title">
+                <h1>PAYMENT RECEIPT</h1>
+                <p class="receipt-number">Receipt #: <span th:text="${receiptCode}">CP2025112301478</span></p>
+            </div>
+        </div>
+        
+        <!-- Status Badge -->
+        <div class="status-badge">
+            ✓ PAYMENT SUCCESSFUL
+        </div>
+        
+        <!-- Amount Box -->
+        <div class="amount-box">
+            <div class="amount-label">AMOUNT PAID</div>
+            <div class="amount-value">₹<span th:text="${amount}">15,000.00</span></div>
+        </div>
+        
+        <!-- Transaction Details -->
+        <table class="details-table">
+            <tr>
+                <td class="details-label">Paid To</td>
+                <td class="details-value" th:text="${lenderOwnerBusinessName}">Sharma Distributors</td>
+            </tr>
+            <tr>
+                <td class="details-label">Transaction Date</td>
+                <td class="details-value" th:text="${paymentDate}">23 November 2025</td>
+            </tr>
+            <tr>
+                <td class="details-label">Transaction ID</td>
+                <td class="details-value" th:text="${receiptCode}">CP2025112301478</td>
+            </tr>
+            <tr>
+                <td class="details-label">Payment Method</td>
+                <td class="details-value" th:text="${merchantUpiCode}">UPI</td>
+            </tr>
+            <tr>
+                <td class="details-label">Invoice Reference</td>
+                <td class="details-value" th:text="${invoiceReference}">INV/2025/0000</td>
+            </tr>
+            <tr>
+                <td class="details-label">Paid By</td>
+                <td class="details-value" th:text="${borrowerBusinessName}">Test</td>
+            </tr>
+        </table>
+        
+        <!-- Transaction Breakdown -->
+        <div class="breakdown-box">
+            <div class="breakdown-title">Transaction Breakdown</div>
+            <table class="breakdown-table">
+                <tr>
+                    <td class="breakdown-label">Payment Amount</td>
+                    <td class="breakdown-value">₹<span th:text="${amount}">15,000.00</span></td>
+                </tr>
+                <tr>
+                    <td class="breakdown-label">CirclePay Processing Fee</td>
+                    <td class="breakdown-value">₹0.00</td>
+                </tr>
+                <tr class="breakdown-total">
+                    <td class="breakdown-label">Amount Sent to Distributor</td>
+                    <td class="breakdown-value">₹<span th:text="${amount}">15,000.00</span></td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Notice Box -->
+        <div class="notice-box">
+            <div class="notice-title">📋 FOR YOUR RECORDS</div>
+            <div class="notice-content">
+                <p>
+                    This payment was processed by <strong>Peereve Technologies Pvt Ltd</strong> (CirclePay)
+                    on behalf of <strong><span th:text="${lenderOwnerBusinessName}">Sharma Distributors</span></strong>.
+                </p>
+                <p>
+                    In your bank statement, this transaction will appear as
+                    <strong>"Peereve Technologies"</strong> or <strong>"PEEREVE TECH"</strong>.
+                </p>
+                <p>
+                    <strong>For accounting purposes:</strong> Record this as a payment to <span th:text="${lenderOwnerBusinessName}">Sharma Distributors</span>.
+                    This receipt is your official proof of payment.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="contact-info">
+                <strong>Questions?</strong> Contact us at 
+                <strong>8882406467</strong> or <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="22515752524d505662475a434f524e470c414d4f">[email&#160;protected]</a></strong>
+            </div>
+            
+            <div class="company-details">
+                <p><strong>Peereve Technologies Pvt Ltd</strong></p>
+                <p>GSTIN: 01AANCP6432F1ZM | PAN: AANCP6432F | CIN: U62091JK2023PTC014427</p>
+                <p>[Your Registered Address]</p>
+            </div>
+
+            <div class="disclaimer">
+                This is a computer-generated receipt and does not require a signature.
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Your CirclePay OTP</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f4f4f7;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .email-container {
+      max-width: 500px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .header {
+      padding: 30px 40px 10px 40px;
+      text-align: center;
+    }
+    .logo {
+      max-height: 40px;
+      margin-bottom: 20px;
+    }
+    .content {
+      padding: 0 40px 40px 40px;
+      text-align: center;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .description {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .otp {
+      font-size: 32px;
+      letter-spacing: 12px;
+      font-weight: bold;
+      color: #0F9C41;
+      margin-bottom: 30px;
+    }
+    .footer {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+<div class="email-container">
+  <div class="header">
+    <img class="logo" src="https://res.cloudinary.com/your-cloud-name/image/upload/v1743425787/zhtaipvo8oh29owy7tdt.png" alt="CirclePay Logo">
+  </div>
+  <div class="content">
+    <div class="title">Your One-Time Password (OTP)</div>
+    <div class="description">Use the code below to log in to your CirclePay account:</div>
+    <!-- Thymeleaf dynamic OTP rendering -->
+    <div class="otp" th:text="${otpCode}">[1234]</div>
+    <div class="footer">
+      This OTP is valid for the next 10 minutes.<br>
+      If you didn’t request this, you can safely ignore this email.
+      <br><br>
+      — CirclePay Team
+    </div>
+  </div>
+</div>
+</body>
+</html>
